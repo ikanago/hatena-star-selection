@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "はてなスター選択範囲ボタン",
+  "version": "0.1.0",
+  "description": "はてなブログの記事で文字を選ぶと、その場で引用スターをつけるボタンを出す",
+  "host_permissions": ["https://s.hatena.ne.jp/*"],
+  "background": {
+    "service_worker": "src/background.js",
+    "scripts": ["src/background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.hatenablog.com/*",
+        "*://*.hatenablog.jp/*",
+        "*://*.hateblo.jp/*",
+        "*://*.hatenadiary.com/*",
+        "*://*.hatenadiary.jp/*",
+        "*://*.hatenadiary.org/*",
+        "*://*/entry/*"
+      ],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "hatena-star-selection@ikanago.dev",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": { "required": ["websiteContent"] }
+    }
+  }
+}
